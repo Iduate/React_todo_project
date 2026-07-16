@@ -3,13 +3,15 @@ import React, { Component } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
+import KycVerification from './components/KycVerification'
 
 export default class App extends Component {
   state ={
     items : [],
     id : 0,
     item : "",
-    editItem : false
+    editItem : false,
+    view: 'todo' // 'todo' or 'kyc'
   }
 
   handleChange = e =>{
@@ -76,26 +78,51 @@ export default class App extends Component {
 
             <div className='col-10 mx-auto col-md-8 mt-4'>
 
-              <h3 className='text-capitalize text-center'>
+              <div className="d-flex justify-content-center mb-4">
+                <div className="btn-group" role="group" aria-label="Navigation">
+                  <button
+                    type="button"
+                    className={`btn ${this.state.view === 'todo' ? 'btn-primary' : 'btn-outline-primary'}`}
+                    onClick={() => this.setState({ view: 'todo' })}
+                  >
+                    <i className="fas fa-list me-1" /> Todo List
+                  </button>
+                  <button
+                    type="button"
+                    className={`btn ${this.state.view === 'kyc' ? 'btn-primary' : 'btn-outline-primary'}`}
+                    onClick={() => this.setState({ view: 'kyc' })}
+                  >
+                    <i className="fas fa-user-check me-1" /> Verify Identity (KYC)
+                  </button>
+                </div>
+              </div>
 
-                todo input
+              {this.state.view === 'todo' ? (
+                <>
+                  <h3 className='text-capitalize text-center'>
 
-              </h3>
+                    todo input
 
-              <TodoInput item ={this.state.item} 
-              handleChange={this.handleChange} 
-              handleSubmit={this.handleSubmit}
-              editItem = {this.state.editItem} />
+                  </h3>
 
-              <TodoList items = {this.state.items} 
-              handleDelete= {this.handleDelete} 
-              clearList={this.clearList}
-              handleEdit= {this.handleEdit} />
+                  <TodoInput item ={this.state.item}
+                  handleChange={this.handleChange}
+                  handleSubmit={this.handleSubmit}
+                  editItem = {this.state.editItem} />
+
+                  <TodoList items = {this.state.items}
+                  handleDelete= {this.handleDelete}
+                  clearList={this.clearList}
+                  handleEdit= {this.handleEdit} />
+                </>
+              ) : (
+                <KycVerification />
+              )}
 
             </div>
 
           </div>
-          
+
       </div>
     )
   }
