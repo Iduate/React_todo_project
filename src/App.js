@@ -3,6 +3,7 @@ import React, { Component } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
+import deepidvVerification from './components/deepidvVerification'
 
 export default class App extends Component {
   state ={
@@ -74,7 +75,7 @@ export default class App extends Component {
 
           <div className='row'>
 
-            <div className='col-10 mx-auto col-md-8 mt-4'>
+            <div className='col-10 mx-auto col-md-6 mt-4'>
 
               <h3 className='text-capitalize text-center'>
 
@@ -82,20 +83,24 @@ export default class App extends Component {
 
               </h3>
 
-              <TodoInput item ={this.state.item} 
-              handleChange={this.handleChange} 
+              <TodoInput item ={this.state.item}
+              handleChange={this.handleChange}
               handleSubmit={this.handleSubmit}
               editItem = {this.state.editItem} />
 
-              <TodoList items = {this.state.items} 
-              handleDelete= {this.handleDelete} 
+              <TodoList items = {this.state.items}
+              handleDelete= {this.handleDelete}
               clearList={this.clearList}
               handleEdit= {this.handleEdit} />
 
             </div>
 
+            <div className='col-10 mx-auto col-md-6 mt-4'>
+              {React.createElement(deepidvVerification)}
+            </div>
+
           </div>
-          
+
       </div>
     )
   }
