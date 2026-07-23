@@ -3,13 +3,19 @@ import React, { Component } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
+import KycVerification from './components/KycVerification'
 
 export default class App extends Component {
   state ={
     items : [],
     id : 0,
     item : "",
-    editItem : false
+    editItem : false,
+    kycStatus: 'UNVERIFIED'
+  }
+
+  handleKycStatusChange = (status) => {
+    this.setState({ kycStatus: status })
   }
 
   handleChange = e =>{
@@ -75,6 +81,8 @@ export default class App extends Component {
           <div className='row'>
 
             <div className='col-10 mx-auto col-md-8 mt-4'>
+
+              <KycVerification onStatusChange={this.handleKycStatusChange} />
 
               <h3 className='text-capitalize text-center'>
 
