@@ -7,27 +7,27 @@ export default class TodoList extends Component {
     const {items, clearList, handleDelete, handleEdit} = this.props
     return (
       <ul className='list-group my-5'>
-        
+
         <h3 className='text-capitalize text-center'>
 
           todo list
 
         </h3>
 
-        {items.map (item =>{
-          return <TodoItem handleDelete = { () => handleDelete(item.id)} 
-          key={items.id} 
-          title = {item.item}
-          handleEdit = {() => handleEdit(item.id)} />
+        {items && items.map(item => {
+          return <TodoItem handleDelete={() => handleDelete(item.id)}
+          key={item.id}
+          title={item.item}
+          handleEdit={() => handleEdit(item.id)} />
         })}
 
-        <TodoItem />
+        {items && items.length > 0 && (
+          <button type='button' className='btn btn-sm btn-danger block mt-5' onClick={clearList}>
 
-        <button type='button' className='btn btn-sm btn-danger block mt-5' onClick={clearList}>
+            Clear List
 
-          Clear List
-          
-        </button>
+          </button>
+        )}
 
       </ul>
     )
