@@ -3,13 +3,19 @@ import React, { Component } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
+import KycVerification from './components/KycVerification'
 
 export default class App extends Component {
   state ={
     items : [],
     id : 0,
     item : "",
-    editItem : false
+    editItem : false,
+    kycStatus: 'unverified'
+  }
+
+  handleKycStatusChange = (status) => {
+    this.setState({ kycStatus: status });
   }
 
   handleChange = e =>{
@@ -20,6 +26,11 @@ export default class App extends Component {
 
   handleSubmit = e =>{
     e.preventDefault();
+
+    if (this.state.kycStatus !== 'verified') {
+      alert('Please complete deepidv KYC verification before adding todo items.');
+      return;
+    }
 
     const newItem = {
       id : this.state.id,
@@ -82,20 +93,22 @@ export default class App extends Component {
 
               </h3>
 
-              <TodoInput item ={this.state.item} 
-              handleChange={this.handleChange} 
+              <KycVerification onStatusChange={this.handleKycStatusChange} />
+
+              <TodoInput item ={this.state.item}
+              handleChange={this.handleChange}
               handleSubmit={this.handleSubmit}
               editItem = {this.state.editItem} />
 
-              <TodoList items = {this.state.items} 
-              handleDelete= {this.handleDelete} 
+              <TodoList items = {this.state.items}
+              handleDelete= {this.handleDelete}
               clearList={this.clearList}
               handleEdit= {this.handleEdit} />
 
             </div>
 
           </div>
-          
+
       </div>
     )
   }
