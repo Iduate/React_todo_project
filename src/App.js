@@ -3,6 +3,7 @@ import React, { Component } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
+import Checkout from './components/Checkout'
 
 export default class App extends Component {
   state ={
@@ -87,10 +88,12 @@ export default class App extends Component {
               handleSubmit={this.handleSubmit}
               editItem = {this.state.editItem} />
 
-              <TodoList items = {this.state.items} 
-              handleDelete= {this.handleDelete} 
+              <TodoList items = {this.state.items}
+              handleDelete= {this.handleDelete}
               clearList={this.clearList}
               handleEdit= {this.handleEdit} />
+
+              <Checkout items={this.state.items} />
 
             </div>
 
