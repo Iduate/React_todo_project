@@ -3,13 +3,24 @@ import React, { Component } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
+import KycVerification from './components/KycVerification'
 
 export default class App extends Component {
   state ={
     items : [],
     id : 0,
     item : "",
-    editItem : false
+    editItem : false,
+    kycStatus: 'UNVERIFIED',
+    kycRequired: true,
+    kycMessage: ''
+  }
+
+  handleKycStatusChange = (kycData) => {
+    this.setState({
+      kycStatus: kycData.status,
+      kycMessage: kycData.status === 'VERIFIED' ? '' : this.state.kycMessage
+    });
   }
 
   handleChange = e =>{
@@ -20,6 +31,13 @@ export default class App extends Component {
 
   handleSubmit = e =>{
     e.preventDefault();
+
+    if (this.state.kycRequired && this.state.kycStatus !== 'VERIFIED') {
+      this.setState({
+        kycMessage: 'deepidv KYC verification is required before adding tasks.'
+      });
+      return;
+    }
 
     const newItem = {
       id : this.state.id,
@@ -32,11 +50,12 @@ export default class App extends Component {
       items : updateItems,
       id : this.state.id +11111,
       item : "",
-      editItem : false
+      editItem : false,
+      kycMessage: ''
     })
 
   }
-  
+
   clearList = () =>{
     this.setState({
       items : []
@@ -60,7 +79,7 @@ export default class App extends Component {
 
     this.setState({
       items : filterItems,
-      item : selectedItem,
+      item : selectedItem ? selectedItem.item : '',
       editItem : true,
       id : id
     })
@@ -82,20 +101,31 @@ export default class App extends Component {
 
               </h3>
 
-              <TodoInput item ={this.state.item} 
-              handleChange={this.handleChange} 
+              <KycVerification
+                kycStatus={this.state.kycStatus}
+                onStatusChange={this.handleKycStatusChange}
+              />
+
+              {this.state.kycMessage && (
+                <div className="alert alert-warning text-center" role="alert">
+                  {this.state.kycMessage}
+                </div>
+              )}
+
+              <TodoInput item ={this.state.item}
+              handleChange={this.handleChange}
               handleSubmit={this.handleSubmit}
               editItem = {this.state.editItem} />
 
-              <TodoList items = {this.state.items} 
-              handleDelete= {this.handleDelete} 
+              <TodoList items = {this.state.items}
+              handleDelete= {this.handleDelete}
               clearList={this.clearList}
               handleEdit= {this.handleEdit} />
 
             </div>
 
           </div>
-          
+
       </div>
     )
   }
