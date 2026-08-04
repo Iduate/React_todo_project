@@ -14,14 +14,12 @@ export default class TodoList extends Component {
 
         </h3>
 
-        {items.map (item =>{
-          return <TodoItem handleDelete = { () => handleDelete(item.id)} 
-          key={items.id} 
-          title = {item.item}
-          handleEdit = {() => handleEdit(item.id)} />
+        {items.map(item => {
+          return <TodoItem handleDelete={() => handleDelete(item.id)}
+          key={item.id}
+          title={item.item}
+          handleEdit={() => handleEdit(item.id)} />
         })}
-
-        <TodoItem />
 
         <button type='button' className='btn btn-sm btn-danger block mt-5' onClick={clearList}>
 
